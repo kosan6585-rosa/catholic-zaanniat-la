@@ -1,0 +1,244 @@
+/* ==========================================================================
+   PREMIUM LITURGICAL & ORNATE CSS CONFIGURATION
+   ========================================================================== */
+:root {
+    --bg-canvas: #eae5da;
+    --gold-primary: #b89038;
+    --gold-light: #f3e5ab;
+    --gold-dark: #8a6421;
+    --bronze-border: #4a3619;
+    --text-dark: #2c2214;
+    --text-red: #a30000;
+    
+    /* Liturgical Colors */
+    --color-gold: linear-gradient(135deg, #a98332, #cfb067, #8a6421);
+    --color-red: linear-gradient(135deg, #8b0000, #cc3333, #5c0000);
+    --color-blue: linear-gradient(135deg, #133a6f, #255da6, #0b2244);
+    --color-green: linear-gradient(135deg, #1e4620, #38703b, #112a12);
+    --color-brown: linear-gradient(135deg, #5c4033, #7f5a44, #3d2b22);
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: #1a1612;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.page {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--bg-canvas);
+    min-height: 95vh;
+    box-sizing: border-box;
+    padding: 30px 25px;
+    display: none;
+    position: relative;
+    color: var(--text-dark);
+    
+    /* Frame Styling */
+    border: 14px solid transparent;
+    border-image: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--bronze-border), var(--gold-primary)) 14 round;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.2);
+    margin: 10px;
+    border-radius: 4px;
+}
+
+.page::before, .page::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff4d4d, #990000);
+    box-shadow: 0 0 6px #000, inset 0 2px 2px rgba(255,255,255,0.6);
+    z-index: 10;
+}
+.page::before { top: -10px; left: -10px; }
+.page::after { top: -10px; right: -10px; }
+
+.active-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-card {
+    text-align: center;
+    padding-top: 10px;
+}
+
+.main-title {
+    color: #133a6f;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+    letter-spacing: 1px;
+}
+
+.sub-title {
+    color: var(--gold-dark);
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    text-shadow: 1px 1px 0px var(--gold-light);
+}
+
+.content-header {
+    color: #133a6f;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-bottom: 2px double var(--gold-primary);
+    padding-bottom: 10px;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.app-logo {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 6px double var(--gold-primary);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    object-fit: cover;
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    overflow-y: auto;
+    max-height: 65vh;
+    padding-right: 4px;
+}
+
+.menu-container::-webkit-scrollbar {
+    width: 5px;
+}
+.menu-container::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 4px;
+}
+
+/* Base structural design for menu items */
+.menu-item {
+    border: 2px solid var(--gold-primary);
+    padding: 14px 18px;
+    font-size: 15px;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12), inset 0 1px 1px rgba(255,255,255,0.6);
+    transition: transform 0.1s, filter 0.2s;
+    text-decoration: none !important;
+}
+
+.menu-item:active {
+    transform: scale(0.98);
+    filter: brightness(0.9);
+}
+
+/* Background Gradients for Main Categories Only */
+.menu-item.gold   { background: var(--color-gold); }
+.menu-item.red    { background: var(--color-red); }
+.menu-item.blue   { background: var(--color-blue); }
+.menu-item.green  { background: var(--color-green); }
+.menu-item.brown  { background: var(--color-brown); }
+
+/* Navigation buttons at the bottom */
+.btn-enter, .btn-home {
+    background: var(--color-brown);
+    color: #f3e5ab !important;
+    border: 2px solid var(--gold-primary);
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important;
+}
+
+.btn-enter {
+    padding: 12px 40px;
+    font-size: 16px;
+}
+
+.btn-home {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   CONTENT LAYOUTS
+   ========================================================================== */
+.container { padding: 5px; }
+
+.text-content-block, .song-lyrics {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+.text-content-block { margin: 20px 0; text-align: justify; }
+.song-lyrics { margin-top: 20px; }
+
+.chorus {
+    font-style: italic;
+    margin-left: 15px;
+    border-left: 3px solid var(--gold-dark);
+    padding-left: 10px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--gold-primary);
+    border-bottom: 1px solid white;
+    margin: 15px 0;
+}
+
+@keyframes spinEarth {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   FINAL OVERRIDE ARCHITECTURE (DO NOT REMOVE OR MOVE UP)
+   ========================================================================== */
+/* Placing these rules at the absolute bottom ensures that CSS execution 
+   order forces the text inside plain sub-menu buttons to turn RED and
+   completely strips away the blurry white glow effects. */
+
+.menu-container button.menu-item:not(.gold):not(.red):not(.blue):not(.green):not(.brown) {
+    color: #a30000 !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #a30000 !important;
+}
+
+/* Safeguard block to keep white text on primary multicolored folders */
+.menu-item.gold, .menu-item.gold *,
+.menu-item.red, .menu-item.red *,
+.menu-item.blue, .menu-item.blue *,
+.menu-item.green, .menu-item.green *,
+.menu-item.brown, .menu-item.brown * {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6) !important;
+    -webkit-text-fill-color: #ffffff !important;
+}

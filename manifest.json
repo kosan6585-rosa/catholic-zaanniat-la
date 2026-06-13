@@ -1,0 +1,38 @@
+{
+  "name": "Catholic Zaanniat La",
+  "short_name": "Zaanniat La",
+  "description": "Catholic Zaanniat Hymnal Application",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1a1612",
+  "theme_color": "#4a3619",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/book1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/book2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/screenshot-mobile.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "images/screenshot-desktop.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
+}
